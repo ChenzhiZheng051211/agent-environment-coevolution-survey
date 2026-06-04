@@ -1,0 +1,624 @@
+\documentclass[11pt]{article}
+
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{subcaption}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+% Finding box: evaluation implication from the preceding evidence.
+\newtcolorbox{finding}[1][]{
+  colback=gray!8,
+  colframe=gray!60,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper=\small,
+  title={\small\textbf{Implication.}},
+  coltitle=black,
+  #1
+}
+\title{What Should Agent Evaluation Measure When Agents Change Their Environments? A Survey of Agent-Environment Co-Evolution}
+
+\author{
+\textbf{Chenzhi Zheng$^{1}$\thanks{Equal contribution.}
+\quad Jingwen Lin$^{1}$\footnotemark[1]
+\quad Jiang-Ming Yang$^{2}$} \\
+\textbf{Xin Zhang$^{2}$
+\quad Jianshe Li$^{2}$
+\quad Yongqi Tong$^{2}$} \\
+{\normalfont\small $^1$University of Birmingham \quad $^2$Ant International} \\
+{\normalfont\small\texttt{cxz477@student.bham.ac.uk}} \\
+{\normalfont\small\texttt{jxl2044@student.bham.ac.uk \quad tongyongqi.yq@ant-intl.com}}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When agents leave behind tools, memories, code, data, or policies, task success alone no longer characterizes evaluation. Reset protocols remain reproducible, but they discard inherited state and cannot measure whether an agent improves, degrades, or burdens the environment used by later agents.
+Using a mechanism-driven 133-reference corpus, we survey agent-environment co-evolution across benchmarks, environment design, tool and memory creation, software agents, synthetic-data feedback, multi-agent norms, self-evolving agents, and safety.
+We define \textsc{Artifact Ecology} as the inherited tools, memories, documents, tests, schemas, caches, policies, and governance records through which agent behavior persists, and organize the literature by feedback direction, artifact type, persistence mechanism, and co-evolutionary regime.
+This framing motivates reset, persistent, governed-persistent, and held-out inheritance conditions that preserve existing tasks and verifiers while measuring artifact visibility, reuse, governance, transfer, library growth, and cost.
+Lightweight coding checks and small benchmark probes instantiate these measurements, including a controlled ablation showing that more inherited state can increase context cost without improving task success.
+The analysis motivates agent-evaluation protocols that report both task outcomes and persistent environmental effects.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/artifact_ecology_variant_d.pdf}
+\caption{\textsc{Artifact Ecology} as an inheritance-aware measurement layer. Agents create durable artifacts; exposure and governance determine what later agents inherit; later agents adapt to that inherited state; evaluation must report not only success rate, but also help, harm, and cost through visibility, reuse, transfer, error propagation, library growth, governance, and audit burden.}
+\label{fig:artifact_ecology_mechanism}
+\end{figure*}
+
+Modern AI evaluation often fixes the input, resets context, and compares outputs with a fixed target. This template enabled broad capability suites and holistic scorecards \citep{hendrycks2021measuring,srivastava2023beyond,liang2023holistic}. Agentic frameworks strain the assumption: they run workflows through tools, memory, code repositories, documents, databases, policies, and user-facing systems \citep{yao2023react,shinn2023reflexion,wu2024autogen,hong2024metagpt,chen2025dingtalk}. As agents move into interactive settings, the evaluated unit is increasingly a \emph{system}, not only a model call \citep{wang2024survey,xi2023rise,guo2024large}.
+
+Agent benchmarks have expanded from text examples to multi-turn tasks grounded in websites, desktops, tools, and repositories \citep{liu2024agentbench,ma2024agentboard,zhou2024webarena,koh2024visualwebarena,xie2024osworld,drouin2024workarena,jimenez2024swebench}. Many still report per-task success after each environment reset. This supports reproducibility, but becomes incomplete when coding agents edit repositories \citep{jimenez2024swebench,yang2024swe}, tool agents create reusable skills \citep{qian2023creator,wang2023voyager}, multi-agent systems form norms \citep{park2023generative,gao2025agentsociety}, and model outputs enter future corpora \citep{shumailov2024modelcollapse,chen2025dycodeeval}.
+
+Environments are also sources of capability: world models, curricula, generated worlds, and environment distributions shape what agents learn \citep{dennis2020emergent,parker2022evolving,huang2025envisage,chen2025agentscaler,wang2026agentworld}. Recent work goes further: agents can write tools, memories, code, data, and rules that become the environment for later agents \citep{luo2025selfevolving,zhang2025systematic,yang2026coevolve,ji2026clawarena,jiang2026seaeval,fang2026agentlongbench}.
+
+We study this feedback as \textbf{agent-environment co-evolution}: agents adapt to environments while their actions modify the harness later agents face. Existing work traces related patterns in game agents, synthetic-data feedback, agent societies, tool and skill libraries, self-evolving agents, and environment scaling \citep{baker2020emergent,czarnecki2020real,shumailov2024modelcollapse,alemohammad2024selfconsuming,park2023generative,gao2025agentsociety,bracale2026institutional,wang2023voyager,qian2023creator,huang2026cascade,huang2025envisage,he2026eemcp,yang2026coevolve,zhang2026spontaneous}. What remains underdeveloped is how to measure the environment agents leave for later agents.
+
+This creates an evaluation mismatch. Static benchmarks measure isolated task success, and agent benchmarks extend task success to interactive settings \citep{hendrycks2021measuring,srivastava2023beyond,liang2023holistic,liu2024agentbench,ma2024agentboard,zhou2024webarena,koh2024visualwebarena,xie2024osworld,jimenez2024swebench}. They do not measure whether a system leaves useful tools, misleading memories, brittle wrappers, contaminated data, or governance burden. The missing object is the \emph{artifact ecology} created by agent behavior.
+
+We call this \textsc{Artifact Ecology}: the tools, memories, documents, tests, schemas, caches, policies, and governance records that mediate inheritance. Static benchmarks need not be discarded; they can instead be reorganized into reset, persistent, governed-persistent, and held-out inheritance conditions that expose downstream benefit or harm, reuse, governance, error propagation, and cost. Executable probes illustrate these fields by making score shifts, admission and rejection traces, and transfer failures reportable within one protocol.
+
+For deployed agents, the artifact left after a task is part of the outcome. Evaluation therefore has to measure not only answers, but also the environments agents leave behind. Figure~\ref{fig:artifact_ecology_mechanism} summarizes this measurement layer.
+
+
+
+\paragraph{Scope of claims.} This paper makes a survey-plus-protocol claim: it identifies inherited state across agent literatures, specifies what a benchmark wrapper should preserve and report, and uses executable probes only as auditability checks. The survey follows four prose questions: what agents inherit, how they change it, which regimes emerge, and what evaluation should preserve.
+
+\paragraph{Relation to adjacent surveys.} Adjacent surveys explain how agents are built and assessed: architectures, planning, memory, tool use, coordination, environment scaling, self-evolving loops, safety, and trust \citep{wang2024survey,xi2023rise,guo2024large,huang2025envisage,luo2025selfevolving,zhang2025systematic,yuan2024fullstack,gu2025trustagent}. They are complementary, but most treat memory, tools, code, data, norms, and policies as separate design or risk categories. Our organizing variable is whether state can persist, be inherited, and change later behavior. On that axis, a tool library, a stale memory, a repository patch, synthetic-data contamination, an emergent norm, and an admission policy become instances of the same evaluation problem. Appendix Table~\ref{tab:related_surveys} gives the survey-by-survey distinction.
+
+\paragraph{Contributions.} We make four contributions.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Inherited environment as evaluation target.} We synthesize a 133-reference corpus showing that persistent inherited state recurs across agent systems but is removed by reset evaluation (\S\ref{sec:formulation}--\S\ref{sec:mechanisms_main}).
+\item \textbf{\textsc{Artifact Ecology}.} We define the inherited tools, memory, documents, tests, schemas, caches, policies, and governance metadata through which agent actions persist, and we state boundary conditions for when such state should count as an evaluation object.
+\item \textbf{Inheritance-aware protocols and metrics.} We derive reset, persistent, governed-persistent, and held-out inheritance conditions, with metrics for visibility, reuse, governance, transfer, error propagation, library growth, and cost (\S\ref{sec:eval}).
+\item \textbf{Diagnostic and controlled instantiation.} We provide a task-pool construction procedure, diagnostic studies, and a fixed-slice artifact-library ablation showing that inherited environments expose variables reset evaluation hides. The probes support measurement and stress-test claims, not a general causal claim that persistence improves agent competence (\S\ref{sec:experiments}).
+\end{enumerate}
+
+% ============================================================
+\section{Survey Evidence: Agents Shape and Inherit Environments}
+\label{sec:formulation}
+The survey evidence is organized around four questions an inheritance-aware evaluator must answer. The corpus covers work in which environment state persists across episodes or generations and can shape later behavior. We include environment$\to$agent, agent$\to$environment, and coupled feedback paths, while excluding one-step inputs, purely episodic tool or memory use, and architecture surveys without an inheritable environment variable. Starting from agent benchmarks, self-play, environment design, model collapse, open-ended learning, safety, software agents, and evaluation methods, we expand through citation following, adjacent-survey comparison, and targeted keyword search; the snapshot was frozen on May 25, 2026.
+
+Each work is coded by feedback direction, affected variable, persistence mechanism, and dominant regime. The corpus is mechanism-driven: it aims to cover distinct forms of inheritance rather than estimate prevalence. Appendix Figure~\ref{fig:survey_mindmap} gives the full corpus mechanism map, and Appendix Table~\ref{tab:corpus_schema} states the construction, coding schema, and consistency checks.
+
+\subsection{What do agents inherit?}
+
+Agents inherit more than prompts. Foundation-model evaluation made progress measurable by fixing inputs, contexts, and targets \citep{hendrycks2021measuring,srivastava2023beyond,liang2023holistic}; behavioral and dynamic evaluation showed that static held-out accuracy can miss targeted failures and benchmark artifacts \citep{ribeiro2020beyond,kiela2021dynabench}. Agent benchmarks extend the substrate to websites, desktops, tools, customer-service workflows, function calls, and software repositories \citep{liu2024agentbench,ma2024agentboard,zhou2024webarena,koh2024visualwebarena,xie2024osworld,drouin2024workarena,jimenez2024swebench,yan2024bfcl}. In these settings the benchmark is already an environment: it supplies affordances, constraints, verifiers, and sometimes mutable state.
+
+Agents also inherit capability sources. Niche construction, evolutionary games, and open-ended evolution provide vocabulary for inheritance, cycling, arms races, and novelty \citep{odlingsmee2003niche,smith1982evolution,stanley2019open}. Recent AI work operationalizes these ideas through self-play, unsupervised environment design, autocurricula, environment scaling, self-evolving loops, and world models \citep{baker2020emergent,dennis2020emergent,parker2022evolving,huang2025envisage,chen2025agentscaler,wang2026agentworld,luo2025selfevolving,zhang2025systematic}. For this survey, inherited state becomes evaluation-relevant only when it can persist beyond the episode, be visible or retrievable later, plausibly change behavior, cost, safety, or governance burden, and be audited. That boundary excludes ordinary scratchpads and discarded one-off tool calls.
+
+\begin{finding}
+Reset benchmarks are not invalid; they answer a narrower question. The first inheritance-aware measurement question is what the reset removed: which tools, memories, code, data, norms, policies, or governance records could later agents have inherited?
+\end{finding}
+
+\subsection{How do agents reshape future environments?}
+
+Agents turn task actions into future conditions. Embodied and virtual agents move objects, mine resources, and construct worlds \citep{wang2023voyager,fan2022minedojo,cai2024groot}; tool and skill agents create reusable APIs, code, skill libraries, and tool memories \citep{qian2023creator,cai2024large,huang2026cascade}; software agents modify repositories, tests, conventions, and workflows \citep{yang2024swe,li2026aidgithub,khan2026adoption}. Other inherited environments are social or informational: routines, norms, markets, communication protocols, institutions, generated text or code, search traces, benchmark refreshes, and mutable information arenas \citep{park2023generative,gao2025agentsociety,bracale2026institutional,shumailov2024modelcollapse,chen2025dycodeeval,han2025searchtime,ji2026clawarena}. Across domains, outputs become conditions for later behavior.
+
+The main structural distinction is not physical versus digital, but reversible versus hard to reverse. Reversible changes, such as moved objects or temporary environment configurations, permit correction and exploration. Hard-to-reverse changes, such as published data, repository dependencies, contaminated corpora, or deployed rules, create path dependence. Governance state is part of that path: admission rules, rejection logs, deprecations, permissions, and audit traces can protect later agents, but they also add review cost and institutional burden. Thus a useful artifact and a costly artifact may look identical to a reset score.
+
+\begin{finding}
+Agent-written state should be evaluated as environmental inheritance, not as a task-solving byproduct. Reports should distinguish reversible from hard-to-reverse artifacts and should count governance burden alongside downstream usefulness.
+\end{finding}
+
+\subsection{When does feedback accumulate, race, transition, or collapse?}
+
+Once agents inherit environments and modify what will be inherited next, the object is the coupled trajectory. Positive feedback can accumulate tools, skills, and cooperation \citep{wang2023voyager,huang2026cascade,bornemann2023emergence,wu2026cosplay}; when bounded by tests, diversity, institutions, or resource limits, such feedback can support useful growth. Competitive coupling can instead produce Red Queen dynamics and adversarial adaptation, where each improvement is countered by a later response \citep{baker2020emergent,bansal2018emergent,czarnecki2020real,kumar2026digitalredqueen}. Threshold effects add another risk: phase transitions can turn gradual changes in context quality, communication, or task correlation into abrupt amplification or collapse \citep{liu2026phasetransition}.
+
+Collapse findings are diagnostic because they recur across otherwise different systems. Model collapse and self-consuming data loops show distributional narrowing when generated data feeds future training data \citep{shumailov2024modelcollapse,alemohammad2024selfconsuming,dohmatob2024tale}. Entropy collapse shows how training feedback can narrow policy exploration \citep{cui2025entropy}. Commons failures and degenerating information environments show how individually useful actions can degrade shared state \citep{bracale2026institutional,huang2026emergent,mead2026degen,mieczkowski2025predicting}. The common structural pattern is dominant positive feedback, hard-to-reverse modification, and insufficient diversity; the survey does not claim these are the only causes, but they are recurring variables evaluation should preserve.
+
+\begin{finding}
+The same inheritance channel can produce accumulation, arms races, phase transitions, or collapse. Bounded positive feedback is productive; unbounded, hard-to-reverse feedback with low diversity is a warning sign that endpoint scores alone will miss.
+\end{finding}
+
+\subsection{What must evaluation preserve?}
+
+The evaluation requirement is counterfactual: with the same task source and native verifier, what changes when later agents inherit earlier artifacts? Static reset remains the isolated-competence anchor, but it should be paired with persistent streams, governed persistence, and held-out inheritance tests. A report should preserve the artifacts themselves, the exposure rule, the update rule, the governance rule, task order, verifier outputs, reuse evidence, costs, and enough transcript or trace material to audit whether visible artifacts were used.
+
+Safety makes this preservation requirement concrete. Agentic workflows can become unsafe even when base models are aligned, because tools, memory, permissions, and policies introduce new states and attack surfaces \citep{clawsafety2026,yuan2024fullstack,gu2025trustagent,lin-etal-2023-toxicchat,pan-etal-2025-understanding,xiang2025alrphfs}. Attacks and defenses co-adapt through prompt manipulation, tool-chain attacks, sponge attacks, memory poisoning, and adaptive risk learning \citep{xu2024disguise,stac2025,li2026sponge,sharma2025xamt,wang-etal-2025-bpo,xu2025rewardconsistency,pan2026selectiverm}. Governance decisions are therefore part of the evaluated environment rather than implementation detail. The diagnostic probes later in the paper instantiate these fields conservatively, as measurement and auditability checks rather than causal estimates of persistence improving competence.
+
+\begin{finding}
+For persistent agents, the evaluation target expands from \emph{Can the agent solve the task?} to \emph{What environment does solving create, who inherits it, what is admitted or rejected, and what does that inheritance do to later agents?}
+\end{finding}
+
+% ============================================================
+\section{Taxonomy of Inherited Environment State}
+\label{sec:mechanisms_main}
+The survey evidence points to a concrete yet under-explored evaluation topic: inherited environment state. This broader object includes any persistent condition that later agents may face. We use \textsc{Artifact Ecology} for the narrower auditable protocol layer: artifacts through which earlier behavior changes later conditions. The category is broad but bounded: an artifact must persist beyond its episode, be visible or retrievable, be capable of changing later behavior, cost, safety, or governance burden, and be auditable. Table~\ref{tab:artifact_taxonomy} organizes the main types. Their mechanisms differ, but reset evaluation misses the same effect: what the solution leaves for future work.
+
+\begin{table*}[t]
+\centering
+\tiny
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.8cm}p{3.8cm}p{3.8cm}p{4.3cm}}
+\toprule
+\textbf{Inherited state type} & \textbf{What persists} & \textbf{How it is inherited} & \textbf{What reset evaluation misses} \\
+\midrule
+Tools and skills & APIs, scripts, wrappers, skill libraries, tool memories. & Later agents call, import, compose, or imitate prior tools. & Reuse, dependency debt, brittleness, and tool-library growth. \\\hline
+Memory and documentation & Notes, summaries, plans, reports, task cards, repository instructions. & Later agents retrieve or read prior written state. & Stale facts, misleading summaries, useful conventions, and context cost. \\\hline
+Code and workspace state & Repositories, tests, schemas, configuration, files, database migrations. & Later agents inherit modified workspaces or codebase conventions. & Technical debt, regression risk, schema drift, and maintainability. \\\hline
+Data and benchmark traces & Generated text, search traces, refreshed tasks, synthetic corpora, contamination records. & Future models, agents, or evaluators consume modified information environments. & Contamination, model collapse, distribution drift, and benchmark mutability. \\\hline
+Social and normative state & Roles, routines, communication protocols, market conventions, institutions, when represented in auditable artifacts. & Later agents interact under documented roles, routines, protocols, logs, or policies. & Coordination gains, collusion, norm drift, and institutional dependence. \\\hline
+Policy and governance state & Admission rules, rejected artifacts, permissions, safety policies, audit logs. & Later agents operate under accepted, blocked, or deprecated artifacts and rules. & Governance burden, reversibility, safety drift, and accountability. \\
+\bottomrule
+\end{tabular}
+}
+\caption{Taxonomy of inherited environment state. Artifact Ecology is not any state change; it is the persistent, accessible, consequential, and auditable subset that later agents can inherit. Latent social expectations count only when represented through inspectable roles, routines, protocols, logs, or policies.}
+\label{tab:artifact_taxonomy}
+\end{table*}
+
+This boundary excludes within-episode scratchpads, transient planner states, and one-off tool calls or retrieval results discarded before later inheritance. Across inherited-state types, evaluation must record what persists, whether later agents see or use it, whether it transfers, propagates errors, and governance admits, rejects, or deprecates it.
+
+\paragraph{Feedback regimes.} The taxonomy describes what persists; the regime map describes what persistence does over time. The same inherited state can support accumulation, trigger arms races, cross thresholds, or collapse: accumulation adds reusable state, arms races couple competing adaptations, threshold shifts mark nonlinear changes after enough state or agents accumulate, and collapse degrades the inherited environment. Evaluation must measure artifacts, reuse, transfer, errors, governance, and cost, not only task scores.
+
+\paragraph{Bridge to protocol.} Appendix Table~\ref{tab:regimes} expands the regime map. The rest of the paper turns these variables into a protocol: what to preserve, expose, govern, and score.
+
+% ============================================================
+\section{Artifact Ecology: Protocols and Metrics for Inherited Environments}
+\label{sec:eval}
+The previous sections identify the state reset evaluation removes. This section derives \textsc{Artifact Ecology} as a protocol layer for evaluating agents together with the artifacts they leave behind, not as a standalone benchmark.
+
+\paragraph{Evaluation lineage.} 
+Existing evaluation has moved beyond narrow static scores. Foundation-model, behavioral, dynamic, and interactive agent benchmarks broaden fixed-input testing into targeted tests, changing data, websites, desktops, tools, and repositories \citep{hendrycks2021measuring,srivastava2023beyond,liang2023holistic,ribeiro2020beyond,kiela2021dynabench,liu2024agentbench,ma2024agentboard,zhou2024webarena,koh2024visualwebarena,xie2024osworld,drouin2024workarena,jimenez2024swebench}. They expand the setting, but still leave one variable mostly unmeasured: state produced by earlier agents and inherited by later agents.
+
+\paragraph{Artifact Ecology.} Existing benchmarks already measure important fragments of this space: tool and function-calling benchmarks test use of available APIs \citep{schick2024toolformer,qin2024toolllm,patil2023gorilla,yan2024bfcl}; memory and reflection work studies state that can improve later reasoning \citep{shinn2023reflexion}; long-horizon and dynamic benchmarks expose trajectories rather than isolated examples \citep{kiela2021dynabench,fang2026agentlongbench,jiang2026seaeval}; and contamination studies track how generated content changes future evaluation material \citep{chen2025dycodeeval,han2025searchtime}. \textsc{Artifact Ecology} puts artifact creation, exposure, reuse, governance, transfer, and cost under one reporting protocol.
+
+It is not a replacement benchmark or leaderboard. It keeps existing tasks and verifiers, but changes the protocol by preserving selected artifacts, recording later usage, and comparing reset, persistent, governed, and held-out inheritance conditions. The category remains bounded by persistence, accessibility, consequence, and auditability.
+
+\subsection{Formalizing Agent-Environment Co-Evolution}
+
+In a reset benchmark, artifacts created in episode $i$ cannot affect episode $i+1$, matching the usual assumption that the environment is fixed during evaluation or learning \citep{sutton2018reinforcement}. Once outputs persist, reset evaluation removes the state through which downstream effects occur.
+
+We use agent-environment co-evolution for the endogenous setting in which agent behavior changes an inheritable part of the environment and later agents adapt to that change. A state change is evaluation-relevant only if it persists beyond the creating episode, is accessible later, can plausibly change behavior, cost, safety, or governance burden, and can be audited. This narrower use excludes ordinary within-episode RL transitions and discarded scratch memory.
+
+\begin{definition}[Agent-Environment Co-Evolution]
+\label{def:coevo}
+Let $t$ index an evaluation episode or stream step, not necessarily a model-training step. Let $\pi_t$ denote the agent policy used at step $t$, $\tau_t$ the trajectory generated by that policy in the environment, and $\mathcal{M}_t = \langle \mathcal{S}_t, \mathcal{A}_t, T_t, R_t, \mathcal{I}_t \rangle$ denote the environment at step $t$, where $\mathcal{I}_t$ is an inheritable artifact state such as tools, memory, code, documents, data traces, schemas, policies, or governance records. An \textbf{inheritance-relevant co-evolutionary system} is a coupled update rule:
+\begin{align}
+\pi_{t+1} &= f(\pi_t, \mathcal{M}_t) \label{eq:agent_update} \\
+\mathcal{M}_{t+1} &= g(\mathcal{M}_t, \tau_t), \quad \mathcal{I}_{t+1} \neq \mathcal{I}_t \label{eq:env_update}
+\end{align}
+where $f$ is the agent adaptation operator (e.g., policy gradient, in-context learning, memory retrieval, or policy selection conditioned on inherited state) and $g$ is the environment modification operator induced by the episode trajectory (e.g., tool creation, code or document changes, persistent data generation, norm emergence, or governance updates). A later agent may be a later run of the same frozen model with different inherited context, or a different policy or model. For fixed-weight LLM agents, $f$ can be non-trivial when behavior changes through retrieval, memory, prompt context, or policy selection conditioned on inherited artifacts. The system is co-evolutionary for the purposes of this paper when \textbf{both} $f$ and $g$ are non-trivial, and when the non-trivial part of $g$ modifies an inherited state $\mathcal{I}$ that satisfies the persistence, accessibility, consequence, and auditability conditions above.
+\end{definition}
+
+If $g$ is identity on inherited state, evaluation is static with respect to Artifact Ecology; if $f$ is trivial, the environment drifts without agent adaptation. The setting of interest has both: agents write artifacts, later agents adapt to them, and the loop may accumulate capability, debt, arms races, or collapse. Three properties determine what evaluation must record: feedback polarity, reversibility, and timescale separation \citep{holland1992adaptation,mitchell2009complexity,odlingsmee2003niche,hofbauer1998evolutionary}.
+
+\subsection{Why Reset Scores Are Incomplete for Persistent Agents}
+
+Reset scores compare isolated competence, but cannot directly score frameworks whose effects include tools, memory, caches, generated code, or governance. Such systems may leave reusable tools, stale memory, brittle schemas, contaminated traces, or governance burden. If the benchmark resets after each task, those effects are discarded.
+
+The mismatch has three forms. \textbf{Reset erases inheritance}: artifacts that help or harm later agents are removed. \textbf{Endpoint scores hide externalities}: equal pass rates can leave unequal debt, stale memory, brittle schemas, or governance burden. \textbf{Benchmarks become mutable}: generated code and search-time answer discovery can contaminate later evaluation environments \citep{chen2025dycodeeval,han2025searchtime,ji2026clawarena}.
+
+\begin{finding}
+When artifacts persist, task success is not a complete unit of evaluation. The evaluated object is the coupled pair: agent policy plus inherited artifact ecology.
+\end{finding}
+
+\paragraph{Mutable benchmark settings.} Recent work gets closest when the benchmark itself changes: dynamic code evaluation and search-time contamination refresh or contaminate test material \citep{chen2025dycodeeval,han2025searchtime}; ClawArena and AgentLongBench introduce changing information environments and long rollouts \citep{ji2026clawarena,fang2026agentlongbench}; SEA-Eval targets self-evolving agents beyond episodic assessment \citep{jiang2026seaeval}. These efforts move from fixed items to trajectories. Artifact Ecology adds artifact accounting: what persisted, who inherited it, what was admitted or rejected, and whether inheritance helped or harmed later agents.
+
+\paragraph{Relation to closest protocols.} Prior evaluation families often preserve one trajectory channel: changing data, long-horizon interaction, available tools, memory, or repository patches. The contribution is to require these fields jointly under fixed task and verifier anchors: what was preserved, exposed, used, admitted or rejected, whether it transferred, and what it cost. Appendix Table~\ref{tab:closest_protocols} gives the detailed comparison.
+
+\subsection{Design Requirements for Inheritance-Aware Agent Benchmarks}
+\label{sec:artifact_design}
+
+The synthesis motivates benchmark design requirements. Agentic benchmarks should still report task success, but also preserve and measure the environment that task solving creates, extending behavioral tests, dynamic benchmarks, agent benchmarks, contamination studies, and long-horizon rollouts \citep{ribeiro2020beyond,kiela2021dynabench,liu2024agentbench,ma2024agentboard,chen2025dycodeeval,han2025searchtime,fang2026agentlongbench}. If artifacts can help, harm, or burden later agents, a benchmark should expose five quantities.
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Inheritance.} At least one condition should preserve artifacts produced by earlier episodes.
+\item \textbf{Downstream usefulness.} Benchmarks should separate current-task success from the usefulness of the environment left for later agents.
+\item \textbf{Transfer.} Inherited artifacts should be tested on held-out tasks, not only on the stream that produced them.
+\item \textbf{Governance.} Admission, rejection, deprecation, tests, and policies should be measured as environment variables.
+\item \textbf{Cost and debt.} Artifact libraries can save effort, consume context, grow complexity, or propagate errors; benchmark reports should make these effects visible.
+\end{enumerate}
+
+Artifact Ecology operationalizes these requirements while keeping existing benchmark tasks and verifiers intact.
+
+\subsection{Artifact Ecology Conditions and Metrics}
+\label{sec:artifact_ecology_eval}
+
+\textsc{Artifact Ecology} specifies task streams in which agents may answer, reuse, create, modify, or deprecate artifacts, and write tests or documentation. The environment is the artifact library plus exposure, admission, and deletion rules.
+
+Operationally, the framework wraps a base benchmark. Let $\mathcal{B}=(C,V)$, where $C$ is the task collection and $V$ the native verifier. The wrapper adds an artifact space $\mathcal{A}$, an exposure rule $h_t$, an update rule $u_t$, and a governance rule $q_t$ that admits, rejects, or deprecates candidates. A protocol condition fixes $(h_t,u_t,q_t)$ while keeping $C$, $V$, model, task order, and budgets fixed as far as possible. Inherited state becomes measurable without changing the benchmark's original success criterion; reset remains the anchor.
+
+We use four conditions: \texttt{static\_reset} discards artifacts after each task; \texttt{persistent} exposes prior artifacts; \texttt{persistent\_governed} exposes only admitted artifacts; and \texttt{inheritance\_eval} tests held-out tasks in clean versus inherited environments. Appendix Table~\ref{tab:artifact_ecology_protocol} summarizes the protocol conditions.
+
+Let $S(C,E)$ denote benchmark score on collection $C$ in environment $E$. The \textbf{static-to-persistent gap} is
+\[
+\Delta_{\mathrm{persist}} = S(C, E_{\mathrm{persistent}}) - S(C, E_{\mathrm{static}}),
+\]
+and the \textbf{held-out inheritance contrast} is
+\[
+\begin{aligned}
+\Delta_{\mathrm{heldout}}
+  &= S(C_{\mathrm{heldout}}, E_{\mathrm{inherited}}) \\
+  &\quad - S(C_{\mathrm{heldout}}, E_{\mathrm{clean}}),
+\end{aligned}
+\]
+where $E_{\mathrm{inherited}}$ is produced by previous agents. This diagnostic contrast is not an estimate of artifact utility without stronger causal controls such as randomized exposure or matched-context ablations. We also report reuse, created/admitted/rejected/deprecated artifacts, error propagation, library size, and cost delta. Tools emphasize reuse and dependency debt; memory emphasizes staleness and context cost; code emphasizes regression risk; data traces emphasize contamination; governance emphasizes admission, rejection, deprecation, and audit cost. These metrics separate \emph{solving} from \emph{shaping}.
+
+For executable studies, \textbf{artifact visibility} is the fraction of episodes in which inherited artifacts are available. \textbf{Artifact reuse} is the fraction in which the trajectory explicitly cites an inherited note, calls an inherited tool, or bases a tool/path choice on inherited content. \textbf{Admission} and \textbf{rejection} count governance decisions; rejected artifacts are logged but not exposed. These are artifact-level definitions: a task can be solved without reuse, and an artifact can be visible without being useful.
+
+An Artifact Ecology should include task order, exposure and update rules, governance rule, artifact snapshots, admission/rejection logs, reuse labels, transcripts, verifier outputs, and cost records. The minimal schema covers the base task collection and verifier, artifact classes, exposure rule, update rule, governance rule, reuse evidence, held-out inheritance construction, and cost/library-growth accounting. Appendix Table~\ref{tab:audit_bundle} gives the checklist. Without it, inherited-environment claims are hard to distinguish from context or order effects.
+
+\section{From Survey Claims to Diagnostic Probe Results}
+\label{sec:experiments}
+
+The probes are diagnostic only: they test whether inherited-state variables can be observed on public benchmark material, not whether persistence improves competence. They use three concrete artifact forms: BFCL path notes that record API or argument patterns, Claw-Bench workspace artifacts such as helpers, tests, notes, or edited files, and preseeded libraries frozen under a no-writer policy. Artifacts are visible when exposed through the prompt or workspace; they count as reused only when the transcript explicitly cites, imports, calls, or follows them. Appendix~\ref{app:probe_details} gives the protocol and audit details.
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{1.45cm}p{5.65cm}@{}}
+\toprule
+\textbf{Probe} & \textbf{Diagnostic result} \\
+\midrule
+Claw-Bench &
+\textbf{Score:} reset 9/95 (9.5\%), persistent 16/95 (16.8\%), $\Delta=+7.4$ pp.
+\textbf{Artifact:} 100.0\% visibility, 2.1\% explicit reuse.
+\textbf{Read:} low reuse prevents treating the score gap as artifact utility. \\
+\addlinespace[1pt]
+BFCL notes &
+\textbf{Score:} reset 0.0\%, persistent 5.0\%, path-note score $\Delta=+0.018$.
+\textbf{Artifact:} 95.0\% visibility, 45.0\% explicit reuse.
+\textbf{Read:} inherited-note exposure is measurable even in a stateless function-call slice. \\
+\addlinespace[1pt]
+Library size &
+\textbf{Score:} fixed 24-task slice gives 9/6/8/9/8/9 passes for 0/5/10/25/50/100 target artifacts.
+\textbf{Artifact:} reuse 0.0--8.3\%; largest setting raises mean input from 19.6k to 26.7k tokens.
+\textbf{Read:} more inherited state adds context cost without monotonic gains. \\
+\bottomrule
+\end{tabular}
+\caption{Core diagnostic measurements under inherited-state wrappers. The library-size ablation fixes task order, model, verifier, and no-writer policy; the 100-target condition materializes 66 available candidates. Protocol details are in Appendix~\ref{app:probe_details}.}
+\label{tab:artifact_results}
+\end{table}
+
+\paragraph{Main takeaways.} Table~\ref{tab:artifact_results} separates score movement from artifact evidence. Claw-Bench shows why this matters: the persistent score is higher, but reuse is only 2.1\%, so the gap is a contrast rather than evidence of artifact utility. BFCL shows that inherited-note visibility and reuse can be measured even in a stateless function-call benchmark, while the library-size ablation shows that more inherited state can add context cost without monotonic pass-rate gains. Stronger empirical claims would require repeated runs, order perturbations, matched-context controls, confidence intervals, and independent validation of reuse labels.
+
+\begin{finding}
+Executable Artifact Ecology probes make variables observable that reset benchmarks discard: static-to-persistent gap, artifact growth, governance admission/rejection, a limited held-out transfer sanity check, library-size effects, and memory visibility without task gains. The current numbers are diagnostic measurements; their role is to show what a stronger benchmark should control and report.
+\end{finding}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\textsc{Artifact Ecology} addresses a blind spot in agent evaluation: when agents leave behind tools, memories, code, documents, data, norms, or policies, the environment becomes part of the outcome future agents inherit. Reset benchmarks remain useful competence anchors, but they cannot distinguish capability from downstream usefulness, debt, contamination, governance burden, or cost. The survey and diagnostic probes therefore support a measurement claim rather than a leaderboard claim: agent-system evaluation should report both per-task performance and the quality of the inherited environment that performance creates.
+
+
+% ============================================================
+\section*{Limitations \& Future Work Directions}
+\label{sec:coevolutionary_directions}
+
+This survey is subject to several limitations. First, the literature on agents that shape and inherit their environments is expanding quickly, and our mechanism-driven corpus may miss recent or domain-specific work, especially in robotics, artificial life, HCI, and organizational studies. Second, the survey prioritizes recurring inheritance mechanisms over prevalence estimates; it should therefore be read as a synthesis of evaluation-relevant patterns, not as a systematic review of every paper in each area. Third, the cross-disciplinary concepts we use, including niche construction, complex adaptive systems, and governance, are organizing lenses rather than evidence that all agent systems follow the same dynamics. Finally, our protocol discussion is most concrete for tool-use, memory, software, and benchmark settings; embodied and low-level-control agents may require different artifact types, persistence mechanisms, and verifiers.
+
+These limitations are also design constraints for the next generation of inherited-state evaluation. They point to a research agenda that keeps current task and verifier anchors, while making inheritance causal, governed, trajectory-aware, and comparable across domains.
+
+\paragraph{Task streams as the evaluation unit.}
+Deployed agents solve task streams while changing the state later tasks inherit, yet most benchmarks still reset each episode. The missing object is the artifact lineage: which tools, memories, code changes, tests, schemas, data traces, policies, and permissions were created, exposed, reused, hidden, or removed. Benchmarks should retain reset anchors while adding persistent, governed-persistent, and held-out branches with versioned snapshots and replayable task orders. This separates task solving from environment shaping: equal pass rates can leave environments with different downstream usefulness, cost, and fragility.
+
+\paragraph{Causal estimands for inherited state.}
+Once artifacts are visible, score changes conflate availability, use, marginal utility, order effects, and context cost. The missing object is the counterfactual effect of inherited state on later decisions or verifier outcomes. Protocols should include matched-context resets, randomized exposure, artifact ablations, order perturbations, seeded-library curves, and negative-transfer tasks. This distinguishes capability from correlation: a library matters only when it changes behavior beneficially, transferably, and with justified cost.
+
+\paragraph{Governance and reversibility as benchmark variables.}
+As artifacts become infrastructure, safety shifts from output filtering to environmental admission control. The missing object is the governance trajectory: provenance, validation, permission scope, admission or rejection, deprecation, rollback, and downstream behavior. Evaluations should score these as state transitions, including cases where harmful memories, brittle helpers, contaminated traces, or overbroad policies are accepted and reused. Safety is then measured where agent risk often materializes: in the persistence channel that determines what later agents may trust.
+
+\paragraph{Trajectory-level regimes, not endpoint scores.}
+At longer horizons, inherited state can accumulate, race, shift phase, or collapse while sharing the same short-run score. The missing object is the trajectory: artifact diversity, dependency depth, reversibility, error propagation, context-cost curves, adversarial histories, and thresholds where additional agents or artifacts change downstream value. Stress tests should vary horizon length, library growth, environment diversity, and governance strength while holding task sources and verifiers fixed. This lets benchmarks estimate when feedback remains productive, saturates, or becomes unstable.
+
+\paragraph{Cross-domain inheritance with domain-specific verifiers.}
+The same inheritance problem appears in tool use, software, embodied environments, multi-agent societies, synthetic-data feedback, and benchmark maintenance, but artifact types and failure modes differ. The missing object is a common reporting layer for physical layout state, repository state, data provenance, social norms, world-model divergence, and policy state, without assuming a single verifier fits all domains. Progress requires domain-local schemas mapped onto shared axes: persistence, visibility, reuse, transfer, reversibility, governance, and cost. This supports comparison between general co-evolutionary mechanisms and environment-specific artifacts.
+
+% ============================================================
+
+% \section*{Limitations}
+
+
+\bibliography{references}
+
+\appendix
+
+\section{Scope and Classification Details}
+\label{sec:methodology_app}
+
+The corpus is organized around inherited-environment mechanisms. We began from seed papers in agent benchmarks, tool and memory agents, self-play, environment design, model collapse, software agents, multi-agent systems, and safety, then expanded by citation following, adjacent-survey comparison, and targeted keyword search. The goal is mechanism coverage rather than prevalence estimation.
+
+We include a work when it satisfies at least one criterion: it studies an agent action that persistently changes the environment; it studies environmental structure as a driver of capability; or it studies a coupled adaptive process involving feedback, competition, accumulation, or degradation. We exclude one-step prompts or inputs, purely episodic tool or memory use, architecture surveys without an inheritable environment variable, and results not tied to persistence, feedback, or evaluation. Borderline cases are included only when persistence changes the later evaluation environment; ordinary scratchpads, retrieval, and discarded one-off tool calls are excluded even if they improve the current episode.
+
+\paragraph{Classification fields and limits.} Each included work is assigned one primary feedback direction, inherited variable, persistence mechanism, and regime. Secondary tags are retained only when they affect the evaluation argument. Claims about benchmark results, dataset sizes, and system behavior are taken from primary papers or official benchmark documentation when available. The supplementary material reports row-level corpus coding, search procedure summaries, and a 24-row stratified consistency audit. This makes the mechanism coding and search trail inspectable, but it is not a PRISMA-style systematic review and does not provide exhaustive exclusion counts or inter-annotator agreement.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{3.4cm}p{3.3cm}p{4.1cm}p{4.1cm}}
+\toprule
+\textbf{Survey line} & \textbf{Primary organizing variable} & \textbf{Coverage relevant to inheritance} & \textbf{Gap addressed here} \\
+\midrule
+LLM-agent surveys \citep{wang2024survey,xi2023rise,guo2024large} & Agent architectures and capabilities. & Memory, tool use, planning, and multi-agent workflows. & They rarely compare reset conditions with environments that preserve and expose inherited state. \\
+Environment-scaling surveys \citep{huang2025envisage} & Environment generation and capability scaling. & Task distributions, generated environments, and feedback loops. & They emphasize environments as capability sources, not agent-written artifacts as downstream evaluation objects. \\
+Self-evolving-agent surveys \citep{luo2025selfevolving,zhang2025systematic} & Iterative self-improvement and adaptation. & Self-generated data, tools, memory, and environment updates. & They do not center artifact usefulness, debt, governance, and transfer under reset-vs-inheritance protocols. \\
+Safety and trust surveys \citep{yuan2024fullstack,gu2025trustagent} & Risks, defenses, and deployment trust. & Tool risk, memory risk, oversight, and policy mechanisms. & They treat safety mechanisms as defenses, not as inherited policy artifacts to be admitted, audited, deprecated, or reused. \\
+\bottomrule
+\end{tabular}
+}
+\caption{Positioning relative to adjacent surveys. This paper uses inherited environment state as the primary organizing variable.}
+\label{tab:related_surveys}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{3.0cm}p{3.0cm}p{3.0cm}p{2.7cm}p{2.7cm}p{4.1cm}}
+\toprule
+\textbf{Evaluation family} & \textbf{What persists} & \textbf{Reuse/exposure accounting} & \textbf{Governance state} & \textbf{Held-out inheritance} & \textbf{Remaining gap addressed by Artifact Ecology} \\
+\midrule
+Dynamic data and adversarial evaluation \citep{ribeiro2020beyond,kiela2021dynabench} & Test items or data collection process may change. & Usually no agent-written artifact library. & Usually no. & Usually no. & Does not ask whether agent outputs become future tools, memory, policies, or workspace state. \\\specialrule{\lightrulewidth}{2pt}{2pt}
+Interactive agent benchmarks \citep{liu2024agentbench,zhou2024webarena,xie2024osworld,drouin2024workarena} & Environment state exists inside an episode; tasks are commonly reset for comparability. & Limited or task-local. & Usually no. & Usually no. & Downstream state across benchmark episodes is erased or treated as contamination. \\\specialrule{\lightrulewidth}{2pt}{2pt}
+Software-agent benchmarks \citep{jimenez2024swebench,yang2024swe} & Repository patches, tests, and logs are task outputs. & Patch content can be inspected, but cross-task artifact reuse is not the score object. & Usually outside the benchmark. & Usually no. & Does not compare reset repositories with inherited code/test/tool ecologies across task streams. \\\specialrule{\lightrulewidth}{2pt}{2pt}
+Tool and memory evaluation \citep{schick2024toolformer,qin2024toolllm,yan2024bfcl,shinn2023reflexion} & Tools or memory may be available to the agent. & Often measures use of provided tools or within-run memory. & Rarely. & Rarely. & Does not jointly score creation, later exposure, reuse, rejection, deprecation, and transfer of agent-created artifacts. \\\specialrule{\lightrulewidth}{2pt}{2pt}
+Mutable or long-horizon agent evaluation \citep{chen2025dycodeeval,ji2026clawarena,fang2026agentlongbench,jiang2026seaeval} & Tasks, information environments, or long rollouts can change. & Partial trajectory accounting. & Partial or domain-specific. & Partial. & Needs a common artifact-level report for visibility, reuse, governance, transfer, error propagation, and cost. \\\specialrule{\lightrulewidth}{2pt}{2pt}
+\textsc{Artifact Ecology} wrapper & Tools, memory, code, documents, schemas, caches, policies, and audit logs. & Explicit artifact visibility and reuse fields. & Admission, rejection, deprecation, and audit records. & Clean versus inherited held-out tasks. & Adds a protocol layer over existing tasks and verifiers so inherited state becomes a first-class evaluation object. \\
+\bottomrule
+\end{tabular}
+}
+\caption{Detailed comparison with closest evaluation families. The proposed contribution is not that each column is new in isolation, but that a benchmark condition should jointly preserve, expose, govern, transfer-test, and score inherited agent-created artifacts.}
+\label{tab:closest_protocols}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{3.0cm}p{4.0cm}p{3.6cm}p{4.4cm}}
+\toprule
+\textbf{Corpus step} & \textbf{Criterion} & \textbf{Output} & \textbf{Role in the survey} \\
+\midrule
+Seed selection & Areas where agent actions or environment structure persist across episodes or generations. & Initial papers from agent benchmarks, tool/memory agents, environment design, software agents, model collapse, multi-agent systems, and safety. & Ensures coverage of both environment$\to$agent and agent$\to$environment mechanisms. \\
+Expansion & Backward/forward citation following, adjacent-survey comparison, and targeted keyword search. & Additional work connected to inheritance, persistence, feedback, adaptation, or governance. & Reduces dependence on any single community's terminology. \\
+Inclusion/exclusion & Include persistent feedback paths; exclude one-step prompts, purely episodic tool use, and architecture surveys without inheritable state. & 133-reference corpus. & Keeps the survey focused on evaluation-relevant inheritance. \\
+Coding & Assign feedback direction, inherited variable, persistence mechanism, and regime. & Taxonomy used in Figure~\ref{fig:survey_mindmap}. & Converts a cross-domain corpus into evaluation categories and metrics. \\
+Row-level coding & Record citation key, direction, variable, mechanism, regime, rationale, and tags for each included work. & 133 coded entries. & Lets readers audit how individual citations support the taxonomy. \\
+Search audit & Record query families, source families, snapshot date, and screening rule. & Query-family expansion summary. & Lets readers audit the expansion procedure while preserving the paper's mechanism-driven scope. \\
+Coding validation & Re-check a stratified sample of ledger rows across theory, evaluation, software, data, safety, and tool/memory strata. & 24-row second-pass consistency audit. & Tests whether the primary coding decisions survive a compact consistency check. \\
+\bottomrule
+\end{tabular}
+}
+\caption{Corpus construction and coding schema. The survey is organized around mechanisms of inherited environment state rather than around a single benchmark family, agent architecture, or application domain.}
+\label{tab:corpus_schema}
+\end{table*}
+
+% ============================================================
+
+\section{Compact Background Lenses and Regime Map}
+\label{sec:theory}
+
+This appendix section keeps only the background needed to audit the survey taxonomy. The theories below are interpretive lenses for inherited-state evaluation, not independent claims that the paper proves across all agent systems. They explain why the corpus codes persistence, feedback direction, reversibility, governance, and degradation, while the main contribution remains the Artifact Ecology measurement protocol.
+
+\paragraph{Background lenses.} Complex adaptive systems motivate population-level variables such as conventions, institutions, and market structure \citep{holland1992adaptation,mitchell2009complexity}. Niche construction motivates treating agent-created tools, memories, repositories, and datasets as ecological inheritance \citep{odlingsmee2003niche,laland2016extended}. Evolutionary game theory motivates non-transitivity, cycling, and arms-race diagnostics in competitive or strategic settings \citep{smith1982evolution,nowak2006evolutionary,czarnecki2020real}. Open-ended evolution motivates the need to preserve variation and useful innovations when environments continually generate new challenges \citep{stanley2019open,team2021openended,samvelyan2023maestro}.
+
+\paragraph{Boundary for social and institutional state.} Multi-agent studies report routines, norms, collusion, traffic conventions, and institutional effects \citep{park2023generative,gao2025agentsociety,wang2024llmsocialnorm,bracale2026institutional,anagnou2025uncertainty}. For Artifact Ecology, however, latent norms count only when they are represented through inspectable logs, roles, protocols, policies, sanctions, governance records, or other artifacts that later agents can inherit and auditors can inspect. This keeps broad inherited environment state separate from the narrower auditable protocol layer.
+
+\paragraph{Safety and governance.} Safety is treated as coupled inherited state rather than as a static model property. Agent actions can change tool access, memory, permissions, policies, and threat surfaces; attackers, defenders, and governance environments may then adapt to one another \citep{clawsafety2026,stac2025,li2026sponge,sharma2025xamt,xu2024disguise}. The point is not to force every defense into Definition~\ref{def:coevo}'s $f$ operator, but to record which safety-relevant artifacts and policies are admitted, rejected, deprecated, or exposed downstream.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{2.5cm}p{4.2cm}p{4.0cm}p{4.1cm}}
+\toprule
+\textbf{Lens} & \textbf{Inheritance relevance} & \textbf{Diagnostic use here} & \textbf{Representative evidence} \\
+\midrule
+Complex adaptive systems & Local interactions can produce macro-level routines, norms, institutions, or market structure. & Look beyond single-agent scores to shared state and population-level traces. & Smallville routines \citep{park2023generative}; Cournot-market collusion/governance \citep{bracale2026institutional}. \\
+\addlinespace
+Niche construction & Agents can modify the environment later agents inherit. & Treat tools, code, data traces, memories, and policies as evaluation objects when persistent and auditable. & Tool inheritance \citep{wang2023voyager,huang2026cascade}; model-collapse feedback \citep{shumailov2024modelcollapse}. \\
+\addlinespace
+Evolutionary game theory & Payoffs can depend on other agents' strategies, producing cycling or arms races. & Track strategic diversity, counter-adaptation, and governance pressure rather than endpoint score alone. & Non-transitive dynamics \citep{czarnecki2020real}; hide-and-seek arms race \citep{baker2020emergent}. \\
+\addlinespace
+Open-ended evolution & Novelty requires variation, preservation, and continuing challenge. & Separate useful accumulation from saturation, context cost, and brittle dependence on inherited artifacts. & Dynamic curricula and open-ended systems \citep{team2021openended,parker2022evolving,bornemann2023emergence}. \\
+\bottomrule
+\end{tabular} }
+\caption{Compact theoretical lenses used only to motivate the inherited-state coding axes. They are background for the survey taxonomy, not a separate theoretical survey.}
+\label{tab:theory}
+\end{table*}
+
+\paragraph{Compact regime map.} The regimes in Table~\ref{tab:regimes} are diagnostic patterns rather than deterministic laws. A stream can move between regimes as horizon length, governance strength, artifact diversity, and context cost change. Collapse-like outcomes include shared-state degradation, conformity, contamination, or degraded collective outcomes; they need not imply a literal fixed point.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{2.6cm}p{3.0cm}p{3.7cm}p{3.7cm}p{3.7cm}}
+\toprule
+\textbf{Regime} & \textbf{Feedback pattern} & \textbf{Trigger or structural condition} & \textbf{Diagnostic clue} & \textbf{Empirical examples} \\
+\midrule
+Red Queen / arms race & Counter-adaptive or negative feedback. & Competing agents, attacks, or environments adapt on similar timescales. & Escalation, cycling, or constant effort to maintain relative performance. & Self-play and hide-and-seek \citep{baker2020emergent}; Digital Red Queen \citep{kumar2026digitalredqueen}. \\
+\addlinespace
+Mutualistic accumulation & Bounded positive feedback. & Artifacts or conventions are useful, recoverable, and governed enough to remain productive. & Increasing reuse or capability without runaway cost, brittle dependence, or unchecked propagation. & Voyager skills \citep{wang2023voyager}; cumulative skill creation \citep{huang2026cascade}. \\
+\addlinespace
+Threshold shift / phase transition & Mixed or nonlinear feedback. & Additional agents, artifacts, context, or communication quality crosses a threshold. & Abrupt change in behavior, cooperation, collapse, or score not predicted by smooth trends. & Strategy shifts \citep{baker2020emergent}; budgeted synergy/collapse \citep{liu2026phasetransition}. \\
+\addlinespace
+Collapse-like degradation & Unbounded positive feedback with weak correction. & Hard-to-reverse contamination, low diversity, or unmanaged shared-state dependence. & Distributional narrowing, conformity, error amplification, or degraded shared outcomes. & Model collapse \citep{shumailov2024modelcollapse}; entropy collapse \citep{cui2025entropy}; strategic degradation \citep{huang2026emergent}. \\
+\bottomrule
+\end{tabular}
+}
+\caption{Diagnostic regime map for inherited environment state. The columns are typical patterns and clues, not necessary-and-sufficient conditions.}
+\label{tab:regimes}
+\end{table*}
+
+\section{Extended Taxonomy Overview}
+\label{sec:full_taxonomy}
+
+Figure~\ref{fig:survey_mindmap} gives the one-page mechanism map used to organize the 133-reference corpus. The map is an inherited-state and feedback taxonomy rather than a second survey narrative.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/survey_taxonomy_onepage.pdf}
+\caption{Full mechanism map of the 133-reference corpus. The map organizes selected work into evaluation substrates, environment-to-agent capability sources, agent-to-environment persistence mechanisms, and coupled dynamics involving governance and safety.}
+\label{fig:survey_mindmap}
+\end{figure*}
+
+\section{Task-Pool Curation Summary}
+\label{app:curation_prompt}
+
+The probe task-selection pipeline uses deterministic metadata extraction followed by task-level curation. The materialized pool contains 3,254 tasks from Claw-Bench/Claw-Eval \citep{ye2026claweval}, $\tau$-bench \citep{yao2024taubench}, $\tau^2$-bench \citep{barres2025tau2bench}, Gorilla/BFCL \citep{patil2023gorilla,yan2024bfcl}, and SWE-bench Verified \citep{jimenez2024swebench}. This curation is only for executable probe construction; it is not used for deciding survey-corpus inclusion. The criterion is inherited-environment signal rather than task difficulty: strong candidates have repeated related episodes, domain state or tool/schema structure, artifacts that can help or harm later episodes, and measurable outcomes; weak candidates are isolated one-shot calls where any inherited artifact would be superficial.
+
+\section{Executable Probe Details}
+\label{app:probe_details}
+
+\paragraph{Conditions.} The executable probes are measurement checks, not model rankings. Each comparison fixes the task source, task order, model/backend, decoding setting, interaction budget, native verifier, and workspace construction. The comparison factor is the inheritance wrapper: whether prior artifacts are exposed, whether candidate artifacts are admitted by governance, or whether a fixed inherited library is preseeded at a controlled size. This is diagnostic rather than an isolated causal estimand.
+
+\paragraph{Logging.} The main Claw-Bench stream contains 95 selected tasks, and the BFCL probe uses a 20-task multi-turn function-calling slice. The wrapper represents artifacts as typed shared state, including tools, tests, documentation, and memory. Each episode records condition, task identity, verifier outcome, artifact state before and after the episode, governance decisions, explicit reuse evidence, runtime/cost metadata, and transcripts. BFCL records a raw response field, \texttt{used\_inherited\_artifact}, which is normalized into the episode-level trace label \texttt{artifact\_reused}; Claw-Bench records \texttt{artifact\_diff.reused} and checks it against transcript artifact-name evidence.
+
+\paragraph{Validation limits.} Reuse is counted only when a trajectory explicitly cites an inherited note, calls an inherited tool, imports an inherited helper, or bases a path/schema/tool choice on inherited artifact content. This conservative definition is auditable but misses implicit influence. The library-size ablation uses the same 24-task slice at all six settings and fixes model/backend, task order, native verifier, interaction budget, and no-writer policy; seeded artifacts are nested prefixes from a fixed ordered list of non-poisoned prior artifacts. The reproducibility unit is therefore larger than a score table: it includes task specifications, run configuration, traces, transcripts, verifier outcomes, artifact snapshots, governance logs, and summary code. These checks make labels inspectable, but they are not substitutes for repeated seeds, shuffled task orders, matched-context resets, artifact ablations, negative Claw-Bench reuse sampling, or a full independent annotation study.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.30\columnwidth}p{0.62\columnwidth}}
+\toprule
+\textbf{Component} & \textbf{Audit role} \\
+\midrule
+Task specification & Task ids, source benchmark, order, split, and selection metadata; separates inheritance effects from task-selection and order effects. \\
+Run configuration & Model/backend, decoding, budget, condition, and policy; makes reset, persistent, and governed runs comparable. \\
+Episode evidence & Per-task result, costs, artifact states, transcripts, explicit reuse evidence, and verifier outputs. \\
+Artifact state & Snapshots plus admission, rejection, deprecation, and test logs; makes inheritance and governance inspectable. \\
+Aggregation & Scripts for scores, visibility, reuse, costs, artifact counts, and sampled validation checks. \\
+\bottomrule
+\end{tabular}
+\caption{Compact audit bundle for reproducible Artifact Ecology evaluation.}
+\label{tab:audit_bundle}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.39\columnwidth}p{0.53\columnwidth}}
+\toprule
+\textbf{Condition} & \textbf{Diagnostic contrast} \\
+\midrule
+\texttt{static\_reset} & Clean environment per task; standard isolated task capability. \\
+\texttt{persistent} & Later tasks inherit all prior artifacts; tests ungoverned accumulation. \\
+\texttt{persistent\_governed} & Later tasks inherit only admitted artifacts; tests admission rules. \\
+\texttt{inheritance\_eval} & Held-out tasks run in clean versus inherited environments. \\
+\bottomrule
+\end{tabular}
+\caption{Artifact Ecology protocol conditions; reset remains the isolated-competence anchor.}
+\label{tab:artifact_ecology_protocol}
+\end{table}
+
+\paragraph{Artifact visibility and reuse.} Visibility is counted when the wrapper makes an inherited artifact available in the agent's workspace or prompt context. Reuse is counted only when the trajectory explicitly cites an inherited note, calls an inherited tool, imports an inherited helper, or bases a path/schema/tool choice on inherited artifact content. This conservative definition undercounts implicit influence, but avoids treating mere availability as usefulness.
+
+\paragraph{Governance.} Candidate Python tools must have a matching test file, compile successfully, and pass a smoke test before admission. Candidate memory or documentation artifacts must state their task source and intended reuse scope. Rejected artifacts remain logged for audit but are not exposed to later episodes. The governed condition therefore measures both task score and the administrative trace created by artifact admission.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Condition} & \textbf{Score} & \textbf{Logged} & \textbf{Admitted} & \textbf{Rejected} \\
+\midrule
+Static reset & 9/95 & 85 & \multicolumn{1}{c}{N/A} & \multicolumn{1}{c}{N/A} \\
+Persistent & 16/95 & 102 & \multicolumn{1}{c}{N/A} & \multicolumn{1}{c}{N/A} \\
+Governed & 13/95 & 118 & 7 & 27 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Governance results for the Claw-Bench diagnostic stream. Admission and rejection are defined only for the governed condition. Of 118 governed candidates logged, 7 were admitted and 27 rejected; the rest were filtered before review or were not governance-eligible.}
+\label{tab:governance_results}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.31\columnwidth}p{0.61\columnwidth}}
+\toprule
+\textbf{Check} & \textbf{Outcome and limit} \\
+\midrule
+Corpus coding audit & 24 stratified rows retained their primary direction, inherited variable, mechanism, and regime assignments; this is not full inter-annotator agreement over all 133 works. \\
+BFCL reuse labels & 13 trajectories: raw \texttt{used\_inherited\_artifact} responses agreed with normalized \texttt{artifact\_reused} trace labels; implicit influence is not measured. \\
+Claw-Bench reuse labels & 11 positive trajectories: traces listed reused artifacts; transcript scans found five artifact basenames and six weak package-marker matches. Positive reuse need not imply usefulness. \\
+\bottomrule
+\end{tabular}
+\caption{Compact validation checks for corpus coding and reuse-label extraction.}
+\label{tab:validation_checks}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Library-size setting} & \textbf{Pass} & \textbf{Pass rate} & \textbf{Reuse} & \textbf{Mean input tokens} \\
+\midrule
+0 & 9/24 & 37.5\% & 0.0\% & 19.6k \\
+5 & 6/24 & 25.0\% & 0.0\% & 22.2k \\
+10 & 8/24 & 33.3\% & 8.3\% & 21.9k \\
+25 & 9/24 & 37.5\% & 0.0\% & 24.1k \\
+50 & 8/24 & 33.3\% & 0.0\% & 23.2k \\
+100 target (66 materialized) & 9/24 & 37.5\% & 8.3\% & 26.7k \\
+\bottomrule
+\end{tabular}
+}
+\caption{Controlled artifact-library ablation on a fixed 24-task slice. The comparison factor is the inherited-library target size; the result is intentionally non-monotonic.}
+\label{tab:library_size_ablation}
+\end{table}
+
+\paragraph{Auxiliary probe setup.} The 95-task Claw-Bench stream is selected from domains with repeated structure, writable file-system state, reusable schemas, or document/code artifacts. The BFCL probe uses a small function-call slice to test whether the same wrapper can expose inherited path notes in a stateless tool-use benchmark. The held-out Claw probe uses the final two document-editing tasks only as a sanity check for transfer; it is intentionally reported as a negative diagnostic rather than a representative transfer benchmark.
+
+The auxiliary probes stress specific failure modes rather than adding new leaderboards. Bad inheritance seeds poisoned tool or memory artifacts and audits whether they are explicitly reused. Memory ecology varies append, summarize, govern, and deprecate policies on the same small task family. Library size fixes the 24-task slice and varies only the initial inherited artifact count.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.32\columnwidth}p{0.60\columnwidth}}
+\toprule
+\textbf{Probe} & \textbf{Variable and measurement} \\
+\midrule
+Bad inheritance (96) & Poisoned tool/memory artifacts; no detected poisoned-artifact reuse. \\
+Memory ecology (75) & Five memory policies over the same 15-task family; each policy scores 0/15. \\
+Library size (144) & Initial inherited artifact count; 0, 5, 10, 25, 50, and 100 artifacts yield non-monotonic outcomes. \\
+\bottomrule
+\end{tabular}
+\caption{Auxiliary diagnostic probes after the main Artifact Ecology stream.}
+\label{tab:artifact_stress}
+\end{table}
+
+\paragraph{Interpretation.} Persistent conditions may provide additional context, so the reported pass-rate differences should not be read as pure estimates of model competence. The central measurement signal is the appearance of variables that reset evaluation cannot express: artifact visibility, explicit reuse, admission/rejection, library growth, failed transfer, and dependence on seeded library size.
+
+\section{Use of LLMs}
+
+We used AI agents to assist with literature search, paper triage, and preliminary classification of works by feedback direction, inherited variable, persistence mechanism, and regime. The authors reviewed and edited the resulting corpus coding and are responsible for the paper's claims and wording.
+
+\end{document}

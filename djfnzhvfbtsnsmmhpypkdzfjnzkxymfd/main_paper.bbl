@@ -1,0 +1,486 @@
+\begin{thebibliography}{94}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Alemohammad et~al.(2024)Alemohammad, Casco-Rodriguez, Luzi et~al.}]{alemohammad2024selfconsuming}
+Sina Alemohammad, Josue Casco-Rodriguez, Lorenzo Luzi, and 1 others. 2024.
+\newblock Self-consuming generative models go {MAD}.
+\newblock \emph{arXiv preprint arXiv:2307.01850}.
+
+\bibitem[{Anagnou et~al.(2025)Anagnou, Salge, and Lewis}]{anagnou2025uncertainty}
+Stavros Anagnou, Christoph Salge, and Peter~R Lewis. 2025.
+\newblock Uncertainty, bias and the institution bootstrapping problem.
+\newblock \emph{arXiv preprint arXiv:2504.21579}.
+
+\bibitem[{Baker et~al.(2020)Baker, Kanitscheider, Marber et~al.}]{baker2020emergent}
+Bowen Baker, Ingmar Kanitscheider, Todor Marber, and 1 others. 2020.
+\newblock Emergent tool use from multi-agent autocurricula.
+\newblock \emph{ICLR}.
+
+\bibitem[{Bansal et~al.(2018)Bansal, Pachocki, Sidor et~al.}]{bansal2018emergent}
+Trapit Bansal, Jakub Pachocki, Szymon Sidor, and 1 others. 2018.
+\newblock Emergent complexity via multi-agent competition.
+\newblock \emph{ICLR}.
+
+\bibitem[{Barres et~al.(2025)Barres, Dong, Ray, Si, and Narasimhan}]{barres2025tau2bench}
+Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. 2025.
+\newblock $\tau^2$-bench: Evaluating conversational agents in a dual-control environment.
+\newblock \emph{arXiv preprint arXiv:2506.07982}.
+
+\bibitem[{Bornemann et~al.(2023)Bornemann, Hamon, Nisioti, and Moulin-Frier}]{bornemann2023emergence}
+Richard Bornemann, Gautier Hamon, Eleni Nisioti, and Cl{\'e}ment Moulin-Frier. 2023.
+\newblock Emergence of collective open-ended exploration from decentralized meta-reinforcement learning.
+\newblock \emph{NeurIPS Workshop ALOE}.
+
+\bibitem[{Bracale~Syrnikov et~al.(2026)Bracale~Syrnikov, Pierucci et~al.}]{bracale2026institutional}
+Marcantonio Bracale~Syrnikov, Federico Pierucci, and 1 others. 2026.
+\newblock Institutional {AI}: Governing {LLM} collusion in multi-agent cournot markets via public governance graphs.
+\newblock \emph{arXiv preprint arXiv:2601.11369}.
+
+\bibitem[{Cai et~al.(2024{\natexlab{a}})}]{cai2024groot}
+Shaofei Cai and 1 others. 2024{\natexlab{a}}.
+\newblock {GROOT}: Learning to follow instructions by watching gameplay videos.
+\newblock \emph{arXiv preprint arXiv:2310.08235}.
+
+\bibitem[{Cai et~al.(2024{\natexlab{b}})Cai, Wang, Ma et~al.}]{cai2024large}
+Tianle Cai, Xuezhi Wang, Tengyu Ma, and 1 others. 2024{\natexlab{b}}.
+\newblock Large language models as tool makers.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2305.17126.
+
+\bibitem[{Chen et~al.(2025{\natexlab{a}})}]{chen2025agentscaler}
+Chen and 1 others. 2025{\natexlab{a}}.
+\newblock {AgentScaler}: Towards general agentic intelligence via environment scaling.
+\newblock \emph{arXiv preprint arXiv:2509.13311}.
+
+\bibitem[{Chen et~al.(2025{\natexlab{b}})Chen, Dai, Dong, Feng, Fu, Li, Peng, Tong, Zhang, and Zhu}]{chen2025dingtalk}
+Mengyuan Chen, Chengjun Dai, Xinyang Dong, Chengzhe Feng, Kewei Fu, Jianshe Li, Zhihan Peng, Yongqi Tong, Junshao Zhang, and Hong Zhu. 2025{\natexlab{b}}.
+\newblock {Dingtalk DeepResearch}: A unified multi agent framework for adaptive intelligence in enterprise environments.
+\newblock \emph{arXiv preprint arXiv:2510.24760}.
+
+\bibitem[{Chen et~al.(2025{\natexlab{c}})Chen, Pusarla, and Ray}]{chen2025dycodeeval}
+Simin Chen, Pranav Pusarla, and Baishakhi Ray. 2025{\natexlab{c}}.
+\newblock Dynamic benchmarking of reasoning capabilities in code {LLMs} under data contamination.
+\newblock \emph{arXiv preprint arXiv:2503.04149}.
+
+\bibitem[{{ClawSafety Team}(2026)}]{clawsafety2026}
+{ClawSafety Team}. 2026.
+\newblock {ClawSafety}: ``safe'' {LLMs}, unsafe agents.
+\newblock \emph{arXiv preprint arXiv:2604.01438}.
+
+\bibitem[{Cui et~al.(2025)}]{cui2025entropy}
+Cui and 1 others. 2025.
+\newblock The entropy mechanism of reinforcement learning for reasoning language models.
+\newblock \emph{arXiv preprint arXiv:2505.22617}.
+
+\bibitem[{Czarnecki et~al.(2020)Czarnecki, Gidel, Tracey et~al.}]{czarnecki2020real}
+Wojciech~M Czarnecki, Gauthier Gidel, Brendan Tracey, and 1 others. 2020.
+\newblock Real world games look like spinning tops.
+\newblock \emph{NeurIPS}.
+
+\bibitem[{Dennis et~al.(2020)Dennis, Jaques, Vinitsky et~al.}]{dennis2020emergent}
+Michael Dennis, Natasha Jaques, Eugene Vinitsky, and 1 others. 2020.
+\newblock Emergent complexity and zero-shot transfer via unsupervised environment design.
+\newblock \emph{NeurIPS}.
+
+\bibitem[{Dohmatob et~al.(2024)Dohmatob, Feng, Subramonian, and Ren}]{dohmatob2024tale}
+Elvis Dohmatob, Yunzhen Feng, Arjun Subramonian, and Julia Ren. 2024.
+\newblock A tale of tails: Model collapse as a change of scaling laws.
+\newblock \emph{arXiv preprint arXiv:2402.07043}.
+
+\bibitem[{Drouin et~al.(2024)Drouin, Gasse, Caccia, Laradji, Del~Verme, Marty, Boisvert, Thakkar, Cappart, Vazquez, Chapados, and Lacoste}]{drouin2024workarena}
+Alexandre Drouin, Maxime Gasse, Massimo Caccia, Issam~H Laradji, Manuel Del~Verme, Tom Marty, L{\'e}o Boisvert, Megh Thakkar, Quentin Cappart, David Vazquez, Nicolas Chapados, and Alexandre Lacoste. 2024.
+\newblock \href {https://arxiv.org/abs/2403.07718} {{WorkArena}: How capable are web agents at solving common knowledge work tasks?}
+\newblock \emph{arXiv preprint arXiv:2403.07718}.
+
+\bibitem[{Fan et~al.(2022)Fan, Wang, Jiang et~al.}]{fan2022minedojo}
+Linxi Fan, Guanzhi Wang, Yunfan Jiang, and 1 others. 2022.
+\newblock {MineDojo}: Building open-ended embodied agents with internet-scale knowledge.
+\newblock \emph{NeurIPS}.
+
+\bibitem[{Fang et~al.(2026)Fang, Wang, Liu, Lu, Tan, Chen, Zheng, Huang, and Qiu}]{fang2026agentlongbench}
+Shicheng Fang, Yuxin Wang, Xiaoran Liu, Jiahao Lu, Chuanyuan Tan, Xinchi Chen, Yining Zheng, Xuanjing Huang, and Xipeng Qiu. 2026.
+\newblock {AgentLongBench}: A controllable long benchmark for long-contexts agents via environment rollouts.
+\newblock \emph{arXiv preprint arXiv:2601.20730}.
+
+\bibitem[{Gao et~al.(2025)}]{gao2025agentsociety}
+Chen Gao and 1 others. 2025.
+\newblock {AgentSociety}: Large-scale simulation of {LLM}-driven generative agents.
+\newblock \emph{arXiv preprint arXiv:2502.08691}.
+
+\bibitem[{Gu et~al.(2025)}]{gu2025trustagent}
+Gu and 1 others. 2025.
+\newblock A survey on trustworthy {LLM} agents: Threats and countermeasures.
+\newblock \emph{arXiv preprint arXiv:2503.09648}.
+
+\bibitem[{Guo et~al.(2024)Guo, Chen, Wang et~al.}]{guo2024large}
+Taicheng Guo, Xiuying Chen, Yaqi Wang, and 1 others. 2024.
+\newblock Large language model based multi-agents: A survey of progress and challenges.
+\newblock \emph{arXiv preprint arXiv:2402.01680}.
+
+\bibitem[{Han et~al.(2025)}]{han2025searchtime}
+Ziwen Han and 1 others. 2025.
+\newblock Search-time data contamination.
+\newblock \emph{arXiv preprint arXiv:2508.13180}.
+
+\bibitem[{He et~al.(2026)He, Chen, Jiang et~al.}]{he2026eemcp}
+Tiantian He, Yihang Chen, Keyue Jiang, and 1 others. 2026.
+\newblock {EE-MCP}: Self-evolving {MCP-GUI} agents via automated environment generation.
+\newblock \emph{arXiv preprint arXiv:2604.09815}.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2021measuring}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2021.
+\newblock \href {https://arxiv.org/abs/2009.03300} {Measuring massive multitask language understanding}.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2009.03300.
+
+\bibitem[{Hofbauer and Sigmund(1998)}]{hofbauer1998evolutionary}
+Josef Hofbauer and Karl Sigmund. 1998.
+\newblock \emph{Evolutionary Games and Population Dynamics}.
+\newblock Cambridge University Press.
+
+\bibitem[{Holland(1992)}]{holland1992adaptation}
+John~H Holland. 1992.
+\newblock \emph{Adaptation in Natural and Artificial Systems}.
+\newblock MIT Press.
+
+\bibitem[{Hong et~al.(2024)Hong, Zhuge, Chen et~al.}]{hong2024metagpt}
+Sirui Hong, Mingchen Zhuge, Jonathan Chen, and 1 others. 2024.
+\newblock {MetaGPT}: Meta programming for a multi-agent collaborative framework.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2308.00352.
+
+\bibitem[{Huang et~al.(2026{\natexlab{a}})}]{huang2026emergent}
+Huang and 1 others. 2026{\natexlab{a}}.
+\newblock Emergent social intelligence risks in generative multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2603.27771}.
+
+\bibitem[{Huang et~al.(2026{\natexlab{b}})Huang, Chen, Fei et~al.}]{huang2026cascade}
+Xu~Huang, Junwu Chen, Yuxing Fei, and 1 others. 2026{\natexlab{b}}.
+\newblock {CASCADE}: Cumulative agentic skill creation through autonomous development and evolution.
+\newblock \emph{arXiv preprint arXiv:2512.23880}.
+
+\bibitem[{Huang et~al.(2025)Huang, Li, Liu et~al.}]{huang2025envisage}
+Yuchen Huang, Sijia Li, Minghao Liu, and 1 others. 2025.
+\newblock {EnviSAgE}: A survey of environment scaling for qualitative agentic experience collection.
+\newblock \emph{arXiv preprint arXiv:2511.09586}.
+
+\bibitem[{Ji et~al.(2026)}]{ji2026clawarena}
+Haonian Ji and 1 others. 2026.
+\newblock {ClawArena}: Benchmarking {AI} agents in evolving information environments.
+\newblock \emph{arXiv preprint arXiv:2604.04202}.
+
+\bibitem[{Jiang et~al.(2026)Jiang, Ma, Hong, Wang, Lu, Chen, Zhang, Pan, Zhou, Liang, and Xiao}]{jiang2026seaeval}
+Sihang Jiang, Lipeng Ma, Zhonghua Hong, Keyi Wang, Zhiyu Lu, Shisong Chen, Jinghao Zhang, Tianjun Pan, Weijia Zhou, Jiaqing Liang, and Yanghua Xiao. 2026.
+\newblock {SEA-Eval}: A benchmark for evaluating self-evolving agents beyond episodic assessment.
+\newblock \emph{arXiv preprint arXiv:2604.08988}.
+
+\bibitem[{Jimenez et~al.(2024)Jimenez, Yang, Wettig et~al.}]{jimenez2024swebench}
+Carlos~E Jimenez, John Yang, Alexander Wettig, and 1 others. 2024.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock \emph{ICLR}.
+\newblock ArXiv:2310.06770.
+
+\bibitem[{Khan et~al.(2026)}]{khan2026adoption}
+Muhammad~Ahmad Khan and 1 others. 2026.
+\newblock On the adoption of {AI} coding agents in open-source {Android} and {iOS} development.
+\newblock \emph{arXiv preprint arXiv:2602.12144}.
+
+\bibitem[{Kiela et~al.(2021)Kiela, Bartolo, Nie, Kaushik, Geiger, Wu, Vidgen, Prasad, Singh, Ringshia, Ma, Thrush, Riedel, Waseem, Stenetorp, Jia, Bansal, Potts, and Williams}]{kiela2021dynabench}
+Douwe Kiela, Max Bartolo, Yixin Nie, Divyansh Kaushik, Atticus Geiger, Zhengxuan Wu, Bertie Vidgen, Grusha Prasad, Amanpreet Singh, Pratik Ringshia, Zhiyi Ma, Tristan Thrush, Sebastian Riedel, Zeerak Waseem, Pontus Stenetorp, Robin Jia, Mohit Bansal, Christopher Potts, and Adina Williams. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.naacl-main.324} {{Dynabench}: Rethinking benchmarking in {NLP}}.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, pages 4110--4124. Association for Computational Linguistics.
+
+\bibitem[{Koh et~al.(2024)Koh, Lo, Jang, Duvvur, Lim, Huang, Neubig, Zhou, Salakhutdinov, and Fried}]{koh2024visualwebarena}
+Jing~Yu Koh, Robert Lo, Lawrence Jang, Vikram Duvvur, Ming~Chong Lim, Po-Yu Huang, Graham Neubig, Shuyan Zhou, Ruslan Salakhutdinov, and Daniel Fried. 2024.
+\newblock \href {https://arxiv.org/abs/2401.13649} {{VisualWebArena}: Evaluating multimodal agents on realistic visual web tasks}.
+\newblock \emph{ACL}.
+\newblock ArXiv:2401.13649.
+
+\bibitem[{Kumar et~al.(2026)}]{kumar2026digitalredqueen}
+Kumar and 1 others. 2026.
+\newblock Digital red queen: Adversarial program evolution in core war with {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2601.03335}.
+
+\bibitem[{Laland et~al.(2015)Laland, Uller, Feldman et~al.}]{laland2016extended}
+Kevin~N Laland, Tobias Uller, Marcus~W Feldman, and 1 others. 2015.
+\newblock The extended evolutionary synthesis: Its structure, assumptions and predictions.
+\newblock \emph{Proceedings of the Royal Society B}, 282:20151019.
+
+\bibitem[{Li et~al.(2026)}]{li2026aidgithub}
+Hao Li and 1 others. 2026.
+\newblock {AIDev}: Studying {AI} coding agents on {GitHub}.
+\newblock \emph{arXiv preprint arXiv:2602.09185}.
+
+\bibitem[{Li et~al.(2025)}]{stac2025}
+Jing-Jing Li and 1 others. 2025.
+\newblock {STAC}: When innocent tools form dangerous chains to jailbreak {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2509.25624}.
+
+\bibitem[{Li and Wang(2026)}]{li2026sponge}
+Qi~Li and Xinchao Wang. 2026.
+\newblock Sponge tool attack: Stealthy denial-of-efficiency against tool-augmented agentic reasoning.
+\newblock \emph{arXiv preprint arXiv:2601.17566}.
+
+\bibitem[{Liang et~al.(2023)Liang, Bommasani, Lee et~al.}]{liang2023holistic}
+Percy Liang, Rishi Bommasani, Tony Lee, and 1 others. 2023.
+\newblock \href {https://arxiv.org/abs/2211.09110} {Holistic evaluation of language models}.
+\newblock \emph{Transactions on Machine Learning Research}.
+\newblock ArXiv:2211.09110.
+
+\bibitem[{Lin et~al.(2023)Lin, Wang, Tong, Wang, Guo, Wang, and Shang}]{lin-etal-2023-toxicchat}
+Zi~Lin, Zihan Wang, Yongqi Tong, Yangkun Wang, Yuxin Guo, Yujia Wang, and Jingbo Shang. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.findings-emnlp.311} {{T}oxic{C}hat: Unveiling hidden challenges of toxicity detection in real-world user-{AI} conversation}.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2023}, pages 4694--4702. Association for Computational Linguistics.
+
+\bibitem[{Liu et~al.(2026)}]{liu2026phasetransition}
+Liu and 1 others. 2026.
+\newblock Phase transition for budgeted multi-agent synergy.
+\newblock \emph{arXiv preprint arXiv:2601.17311}.
+
+\bibitem[{Liu et~al.(2024)Liu, Yu, Zhang et~al.}]{liu2024agentbench}
+Xiao Liu, Hao Yu, Hanchen Zhang, and 1 others. 2024.
+\newblock {AgentBench}: Evaluating {LLMs} as agents.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2308.03688.
+
+\bibitem[{Luo et~al.(2025)}]{luo2025selfevolving}
+Junyu Luo and 1 others. 2025.
+\newblock A survey of self-evolving agents.
+\newblock \emph{arXiv preprint arXiv:2507.21046}.
+
+\bibitem[{Ma et~al.(2024)Ma, Zhang, Zhu, Yang, Yang, Jin, Lan, Kong, and He}]{ma2024agentboard}
+Chang Ma, Junlei Zhang, Zhihao Zhu, Cheng Yang, Yujiu Yang, Yaohui Jin, Zhenzhong Lan, Lingpeng Kong, and Junxian He. 2024.
+\newblock \href {https://arxiv.org/abs/2401.13178} {{AgentBoard}: An analytical evaluation board of multi-turn {LLM} agents}.
+\newblock \emph{NeurIPS}.
+\newblock ArXiv:2401.13178.
+
+\bibitem[{Maynard~Smith(1982)}]{smith1982evolution}
+John Maynard~Smith. 1982.
+\newblock \emph{Evolution and the Theory of Games}.
+\newblock Cambridge University Press.
+
+\bibitem[{Mead et~al.(2026)}]{mead2026degen}
+Mead and 1 others. 2026.
+\newblock Improving regret approximation for unsupervised dynamic environment generation.
+\newblock \emph{arXiv preprint arXiv:2601.14957}.
+
+\bibitem[{Mieczkowski et~al.(2025)}]{mieczkowski2025predicting}
+Mieczkowski and 1 others. 2025.
+\newblock Predicting multi-agent specialization via task parallelizability.
+\newblock \emph{arXiv preprint arXiv:2503.15703}.
+
+\bibitem[{Mitchell(2009)}]{mitchell2009complexity}
+Melanie Mitchell. 2009.
+\newblock \emph{Complexity: A Guided Tour}.
+\newblock Oxford University Press.
+
+\bibitem[{Nowak(2006)}]{nowak2006evolutionary}
+Martin~A Nowak. 2006.
+\newblock \emph{Evolutionary Dynamics: Exploring the Equations of Life}.
+\newblock Harvard University Press.
+
+\bibitem[{Odling-Smee et~al.(2003)Odling-Smee, Laland, and Feldman}]{odlingsmee2003niche}
+F~John Odling-Smee, Kevin~N Laland, and Marcus~W Feldman. 2003.
+\newblock \emph{Niche Construction: The Neglected Process in Evolution}.
+\newblock Princeton University Press.
+
+\bibitem[{{Open Ended Learning Team} et~al.(2021){Open Ended Learning Team}, Stooke, Mahajan et~al.}]{team2021openended}
+{Open Ended Learning Team}, Adam Stooke, Anuj Mahajan, and 1 others. 2021.
+\newblock Open-ended learning leads to generally capable agents.
+\newblock \emph{arXiv preprint arXiv:2107.12808}.
+
+\bibitem[{Pan et~al.(2025)Pan, Tong, Zhang, Zhang, Zhou, and Chu}]{pan-etal-2025-understanding}
+Licheng Pan, Yongqi Tong, Xin Zhang, Xiaolu Zhang, Jun Zhou, and Zhixuan Chu. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1065} {Understanding and mitigating overrefusal in {LLM}s from an unveiling perspective of safety decision boundary}.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 21057--21075. Association for Computational Linguistics.
+
+\bibitem[{Pan et~al.(2026)Pan, Yang, Li, Lu, Tong, Wang, Wang, Chu, Shen, Lu, and Wang}]{pan2026selectiverm}
+Licheng Pan, Haochen Yang, Haoxuan Li, Yunsheng Lu, Yongqi Tong, Yinuo Wang, Shijian Wang, Zhixuan Chu, Lei Shen, Yuan Lu, and Hao Wang. 2026.
+\newblock Optimal transport for {LLM} reward modeling from noisy preference.
+\newblock \emph{arXiv preprint arXiv:2605.06036}.
+
+\bibitem[{Park et~al.(2023)Park, O'Brien, Cai et~al.}]{park2023generative}
+Joon~Sung Park, Joseph~C O'Brien, Carrie~J Cai, and 1 others. 2023.
+\newblock Generative agents: Interactive simulacra of human behavior.
+\newblock \emph{UIST}.
+
+\bibitem[{Parker-Holder et~al.(2022)Parker-Holder, Jiang, Dennis et~al.}]{parker2022evolving}
+Jack Parker-Holder, Minqi Jiang, Michael Dennis, and 1 others. 2022.
+\newblock Evolving curricula with regret-based environment design.
+\newblock \emph{ICML}.
+
+\bibitem[{Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez}]{patil2023gorilla}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez. 2023.
+\newblock Gorilla: Large language model connected with massive {API}s.
+\newblock \emph{arXiv preprint arXiv:2305.15334}.
+
+\bibitem[{Qian et~al.(2023)Qian, Han, Fung et~al.}]{qian2023creator}
+Cheng Qian, Chi Han, Yi~R Fung, and 1 others. 2023.
+\newblock {CREATOR}: Tool creation for disentangling abstract and concrete reasoning of large language models.
+\newblock \emph{EMNLP Findings}.
+
+\bibitem[{Qin et~al.(2024)Qin, Liang, Ye et~al.}]{qin2024toolllm}
+Yujia Qin, Shihao Liang, Yining Ye, and 1 others. 2024.
+\newblock {ToolLLM}: Facilitating large language models to master 16000+ real-world {APIs}.
+\newblock \emph{arXiv preprint arXiv:2307.16789}.
+
+\bibitem[{Ribeiro et~al.(2020)Ribeiro, Wu, Guestrin, and Singh}]{ribeiro2020beyond}
+Marco~Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin, and Sameer Singh. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.acl-main.442} {Beyond accuracy: Behavioral testing of {NLP} models with {C}heck{L}ist}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, pages 4902--4912. Association for Computational Linguistics.
+
+\bibitem[{Samvelyan et~al.(2023)Samvelyan, Khan, Dennis et~al.}]{samvelyan2023maestro}
+Mikayel Samvelyan, Akbir Khan, Michael Dennis, and 1 others. 2023.
+\newblock {MAESTRO}: Open-ended environment design for multi-agent reinforcement learning.
+\newblock \emph{ICLR}.
+
+\bibitem[{Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`\i} et~al.}]{schick2024toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`\i}, and 1 others. 2023.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock \emph{NeurIPS}.
+\newblock ArXiv:2302.04761.
+
+\bibitem[{Sharma et~al.(2025)Sharma, Arafat et~al.}]{sharma2025xamt}
+Akhil Sharma, Shaikh~Yaser Arafat, and 1 others. 2025.
+\newblock {XAMT}: Bilevel optimization for covert memory tampering in heterogeneous multi-agent architectures.
+\newblock \emph{arXiv preprint arXiv:2512.15790}.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Gopinath et~al.}]{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, and 1 others. 2023.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock \emph{NeurIPS}.
+
+\bibitem[{Shumailov et~al.(2024)Shumailov, Shumaylov, Zhao et~al.}]{shumailov2024modelcollapse}
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, and 1 others. 2024.
+\newblock \href {https://doi.org/10.1038/s41586-024-07566-y} {The curse of recursion: Training on generated data makes models forget}.
+\newblock \emph{Nature}.
+
+\bibitem[{Srivastava et~al.(2023)Srivastava, Rastogi, Rao et~al.}]{srivastava2023beyond}
+Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao, and 1 others. 2023.
+\newblock \href {https://arxiv.org/abs/2206.04615} {Beyond the imitation game: Quantifying and extrapolating the capabilities of language models}.
+\newblock \emph{Transactions on Machine Learning Research}.
+\newblock ArXiv:2206.04615.
+
+\bibitem[{Stanley et~al.(2019)Stanley, Lehman, and Soros}]{stanley2019open}
+Kenneth~O Stanley, Joel Lehman, and Lisa Soros. 2019.
+\newblock Open-ended search, novelty, and creativity.
+\newblock \emph{Artificial Life}.
+
+\bibitem[{Sutton and Barto(2018)}]{sutton2018reinforcement}
+Richard~S Sutton and Andrew~G Barto. 2018.
+\newblock \emph{Reinforcement Learning: An Introduction}, 2nd edition.
+\newblock MIT Press.
+
+\bibitem[{Wang et~al.(2026)}]{wang2026agentworld}
+Wang and 1 others. 2026.
+\newblock Agent world model: Infinity synthetic environments for agentic reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2602.10090}.
+
+\bibitem[{Wang et~al.(2024{\natexlab{a}})Wang, Duan, Feng et~al.}]{wang2024llmsocialnorm}
+Boxuan Wang, Haonan Duan, Yanhao Feng, and 1 others. 2024{\natexlab{a}}.
+\newblock Can {LLMs} understand social norms in autonomous driving games?
+\newblock \emph{arXiv preprint arXiv:2408.12680}.
+
+\bibitem[{Wang et~al.(2023)Wang, Xie, Jiang et~al.}]{wang2023voyager}
+Guanzhi Wang, Yuqi Xie, Yunfan Jiang, and 1 others. 2023.
+\newblock Voyager: An open-ended embodied agent with large language models.
+\newblock \emph{arXiv preprint arXiv:2305.16291}.
+
+\bibitem[{Wang et~al.(2024{\natexlab{b}})Wang, Ma, Feng et~al.}]{wang2024survey}
+Lei Wang, Chen Ma, Xueyang Feng, and 1 others. 2024{\natexlab{b}}.
+\newblock A survey on large language model based autonomous agents.
+\newblock \emph{arXiv preprint arXiv:2308.11432}.
+
+\bibitem[{Wang et~al.(2025)Wang, Tong, Zhang, Li, Zhang, and Chen}]{wang-etal-2025-bpo}
+Sizhe Wang, Yongqi Tong, Hengyuan Zhang, Dawei Li, Xin Zhang, and Tianlong Chen. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.naacl-long.443} {{BPO}: Towards balanced preference optimization between knowledge breadth and depth in alignment}.
+\newblock In \emph{Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies}, pages 8811--8826. Association for Computational Linguistics.
+
+\bibitem[{Wu et~al.(2024)Wu, Bansal, Zhang et~al.}]{wu2024autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, and 1 others. 2024.
+\newblock {AutoGen}: Enabling next-gen {LLM} applications via multi-agent conversation.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2308.08155.
+
+\bibitem[{Wu et~al.(2026)Wu, Li, Shi, Duffy, Marques, Olson, Zhou, and Manocha}]{wu2026cosplay}
+Xiyang Wu, Zongxia Li, Guangyao Shi, Alexander Duffy, Tyler Marques, Matthew~Lyle Olson, Tianyi Zhou, and Dinesh Manocha. 2026.
+\newblock Co-evolving {LLM} decision and skill bank agents for long-horizon tasks.
+\newblock \emph{arXiv preprint arXiv:2604.20987}.
+
+\bibitem[{Xi et~al.(2023)Xi, Chen, Guo et~al.}]{xi2023rise}
+Zhiheng Xi, Wenxiang Chen, Xin Guo, and 1 others. 2023.
+\newblock The rise and potential of large language model based agents: A survey.
+\newblock \emph{arXiv preprint arXiv:2309.07864}.
+
+\bibitem[{Xiang et~al.(2025)Xiang, Zhang, and Chen}]{xiang2025alrphfs}
+Shiyu Xiang, Tong Zhang, and Ronghao Chen. 2025.
+\newblock {ALRPHFS}: Adversarially learned risk patterns with hierarchical fast \& slow reasoning for robust agent defense.
+\newblock \emph{arXiv preprint arXiv:2505.19260}.
+
+\bibitem[{Xie et~al.(2024)Xie, Zhang, Chen, Li, Zhao, Cao, Hua, Cheng, Shin, Lei, Liu, Xu, Zhou, Savarese, Xiong, Zhong, and Yu}]{xie2024osworld}
+Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh~Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu, Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao Yu. 2024.
+\newblock \href {https://arxiv.org/abs/2404.07972} {{OSWorld}: Benchmarking multimodal agents for open-ended tasks in real computer environments}.
+\newblock \emph{arXiv preprint arXiv:2404.07972}.
+
+\bibitem[{Xu et~al.(2024)Xu, Tian, Wu et~al.}]{xu2024disguise}
+Qianqiao Xu, Zhiliang Tian, Hongyan Wu, and 1 others. 2024.
+\newblock Learn to disguise: Avoid refusal responses via multi-agent attacker-disguiser game.
+\newblock \emph{arXiv preprint arXiv:2404.02532}.
+
+\bibitem[{Xu et~al.(2025)Xu, Tong, Zhang, Zhou, and Wang}]{xu2025rewardconsistency}
+Zhihao Xu, Yongqi Tong, Xin Zhang, Jun Zhou, and Xiting Wang. 2025.
+\newblock {REWARD CONSISTENCY}: Improving multi-objective alignment from a data-centric perspective.
+\newblock \emph{arXiv preprint arXiv:2504.11337}.
+
+\bibitem[{Yan et~al.(2024)Yan, Mao, Ji, Zhang, Patil, Stoica, and Gonzalez}]{yan2024bfcl}
+Fanjia Yan, Huanzhi Mao, Charlie Cheng-Jie Ji, Tianjun Zhang, Shishir~G. Patil, Ion Stoica, and Joseph~E. Gonzalez. 2024.
+\newblock Berkeley function-calling leaderboard.
+\newblock \url{https://gorilla.cs.berkeley.edu/leaderboard.html}.
+
+\bibitem[{Yang et~al.(2024)Yang, Jimenez, Wettig et~al.}]{yang2024swe}
+John Yang, Carlos~E Jimenez, Alexander Wettig, and 1 others. 2024.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software engineering.
+\newblock \emph{arXiv preprint arXiv:2405.15793}.
+
+\bibitem[{Yang et~al.(2026)Yang, Ma, Huang, Hu, Wang, and Chu}]{yang2026coevolve}
+Shidong Yang, Ziyu Ma, Tongwen Huang, Yiming Hu, Yong Wang, and Xiangxiang Chu. 2026.
+\newblock {CoEvolve}: Training {LLM} agents via agent-data mutual evolution.
+\newblock \emph{arXiv preprint arXiv:2604.15840}.
+
+\bibitem[{Yao et~al.(2024)Yao, Shinn, Razavi, and Narasimhan}]{yao2024taubench}
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. 2024.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains.
+\newblock \emph{arXiv preprint arXiv:2406.12045}.
+
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu et~al.}]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, and 1 others. 2023.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock \emph{ICLR}.
+
+\bibitem[{Ye et~al.(2026)}]{ye2026claweval}
+Bowen Ye and 1 others. 2026.
+\newblock {Claw-Eval}: Towards trustworthy evaluation of autonomous agents.
+\newblock \emph{arXiv preprint arXiv:2604.06132}.
+
+\bibitem[{Yuan et~al.(2024)}]{yuan2024fullstack}
+Yuan and 1 others. 2024.
+\newblock A comprehensive survey in {LLM}(-agent) full stack safety.
+\newblock \emph{arXiv preprint arXiv:2504.15585}.
+
+\bibitem[{Zhang et~al.(2026{\natexlab{a}})}]{zhang2025systematic}
+Zhang and 1 others. 2026{\natexlab{a}}.
+\newblock \href {https://doi.org/10.2139/ssrn.6626878} {A systematic survey of self-evolving agents: From model-centric to environment-driven co-evolution}.
+\newblock \emph{SSRN preprint}.
+
+\bibitem[{Zhang et~al.(2026{\natexlab{b}})Zhang, Ma, Fang, Li, Tang, Chen, Mi, and Wang}]{zhang2026spontaneous}
+Qifan Zhang, Dongyang Ma, Tianqing Fang, Jia Li, Jing Tang, Nuo Chen, Haitao Mi, and Yan Wang. 2026{\natexlab{b}}.
+\newblock Training {LLM} agents for spontaneous, reward-free self-evolution via world knowledge exploration.
+\newblock \emph{arXiv preprint arXiv:2604.18131}.
+
+\bibitem[{Zhou et~al.(2024)Zhou, Xu, Zhu et~al.}]{zhou2024webarena}
+Shuyan Zhou, Frank~F Xu, Hao Zhu, and 1 others. 2024.
+\newblock {WebArena}: A realistic web environment for building autonomous agents.
+\newblock \emph{ICLR}.
+\newblock ArXiv:2307.13854.
+
+\end{thebibliography}
